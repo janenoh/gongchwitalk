@@ -5,6 +5,11 @@ on:
   push:
     branches: [main]        # 파일을 올리면 바로 공개
   workflow_dispatch:        # Actions 화면의 Run workflow 버튼
+    inputs:
+      test_mail:
+        description: 메일 알림 시험 글 쓰기
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -33,6 +38,23 @@ jobs:
           git add index.html
           git diff --cached --quiet || git commit -m "채용공고 업데이트"
           git push
+  notify:
+    # 공고를 새로 받은 뒤 주요 기관의 새 공채를 알림 글로 쓴다. 실패해도 사이트 공개에는 영향이 없다.
+    needs: update
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: 새 공채 알림
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TEST_MAIL: ${{ inputs.test_mail }}
+        run: python3 notify.py
   deploy:
     needs: update
     # 파일을 올렸을 때는 update를 건너뛰고 공개만 한다. update가 실패하면 공개하지 않아 이전 화면이 유지된다.
