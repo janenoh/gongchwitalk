@@ -80,6 +80,22 @@ def detail(i):
     except Exception: return None
     return h if '전형절차/방법' in h else None
 
+def notice(h):
+    """상세 페이지의 공고문 파일 [번호, 확장자]. 여러 개면 휴대폰에서도 잘 열리는 PDF를 먼저 고른다"""
+    m=re.search(r'<th>공고문</th>\s*<td>(.*?)</td>',h,re.S); a=[]
+    for no,name in re.findall(r'fileNo=(\d+)"[^>]*>([^<]*)',m.group(1) if m else ''):
+        name=html.unescape(name).strip(); ext=name.rsplit('.',1)[-1].lower() if '.' in name else ''
+        if not re.fullmatch('[a-z0-9]{2,5}',ext): ext='파일'
+        rank={'pdf':0,'hwpx':1,'hwp':1,'docx':1,'doc':1,'jpg':2,'jpeg':2,'png':2}.get(ext,3)
+        a.append((rank,bool(re.search('별첨|붙임|별지|서식|영문|직무기술|FAQ',name)),'공고' not in name,len(a),no,ext))
+    return list(min(a)[4:]) if a else None
+def ids(x):
+    """경쟁률 순위에 나오는 공고번호"""
+    if isinstance(x,dict): return {i for v in x.values() for i in ids(v)}
+    if not isinstance(x,list): return set()
+    if len(x)>5 and isinstance(x[0],str) and isinstance(x[5],str) and x[5].isdigit(): return {x[5]}
+    return {i for v in x for i in ids(v)}
+
 def main():
     page=open(PAGE,encoding='utf-8').read()
     m=re.search(r'window\.DATA=(\{.*?\});\n',page,re.S)
@@ -108,6 +124,9 @@ def main():
         h=H[i]; oldi[i]=[i,r['title'],r['org'],r['loc'],k,r['reg'],r['end'],judge(h) if h else 'unk',o[8] if o else None,o[9] if o else None]
     keep=(TODAY-datetime.timedelta(days=395)).strftime('%Y.%m.%d')
     I=sorted((x for x in oldi.values() if x[5]>=keep),key=lambda x:x[5],reverse=True)
+    F=D.get('files',{}); F.update({i:n for i,h in H.items() if h and (n:=notice(h))})
+    use={x[0] for x in J+I}|{o[k] for o in D['orgs'] for k in ('i','si')}|ids(D['rank'])
+    D['files']={i:F[i] for i in sorted(F) if i in use}
     new=len([1 for x in J if x[0] not in oldj]); D['jobs']=J; D['interns']=I; D['upd']=TODAY.isoformat()
     s=json.dumps(D,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
     out=page[:m.start(1)]+s+page[m.end(1):]
