@@ -46,7 +46,7 @@ h1{margin:0 0 16px;display:flex;align-items:center;gap:.2em;font-size:clamp(58px
 nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
 nav .w{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 nav button{border:0;background:none;padding:15px 14px 13px;font-weight:600;color:var(--sub);white-space:nowrap;border-bottom:3px solid transparent}
-.tl{display:flex;gap:4px}nav a{padding:15px 14px 13px;font-weight:600;color:var(--sub);border-bottom:3px solid transparent;white-space:nowrap;text-decoration:none}nav a:hover{text-decoration:underline}
+/* 면접 준비는 바깥 링크라 탭 묶음 밖에 두고, 순서만 필기 준비 뒤에 보이게 한다 */.tl{display:contents}#t-blind,#t-expo{order:2}nav .w>a{order:1}nav a{padding:15px 14px 13px;font-weight:600;color:var(--sub);border-bottom:3px solid transparent;white-space:nowrap;text-decoration:none}nav a:hover{text-decoration:underline}
 .go.talk{background:var(--card);color:var(--quant);border:1.5px solid var(--quant)}
 nav button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
 main.w{padding-top:28px;padding-bottom:60px}
@@ -181,9 +181,9 @@ footer p{position:relative;margin:0 0 6px;padding-left:15px}footer p:before{cont
 <button role="tab" id="t-intern" aria-controls="p-intern">인턴</button>
 <button role="tab" id="t-job" aria-controls="p-job">채용공고</button>
 <button role="tab" id="t-cert" aria-controls="p-cert">자격증</button>
+<button role="tab" id="t-exam" aria-controls="p-exam">필기 준비</button>
 <button role="tab" id="t-blind" aria-controls="p-blind">블라인드란?</button>
 <button role="tab" id="t-expo" aria-controls="p-expo">채용박람회</button>
-<button role="tab" id="t-exam" aria-controls="p-exam">필기 준비</button>
 </div><a href="https://www.interviewtalk.kr/" target="_blank" rel="noopener" aria-label="면접 준비, 면접톡 새 창으로 열기">면접 준비 ↗</a></div></nav>
 <main class="w">
 <section id="p-org" role="tabpanel" aria-labelledby="t-org"></section>
