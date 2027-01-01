@@ -2,6 +2,8 @@ name: 공취톡 업데이트와 공개
 on:
   schedule:
     - cron: '10 21 * * *'   # 매일 오전 6시 10분(한국 시간)
+    - cron: '10 23 * * *'   # 오전 8시 10분: 앞에서 실패한 날만 다시 받는다
+    - cron: '10 1 * * *'    # 오전 10시 10분: 앞에서 실패한 날만 다시 받는다
   push:
     branches: [main]        # 파일을 올리면 바로 공개
   workflow_dispatch:        # Actions 화면의 Run workflow 버튼
@@ -29,7 +31,19 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.13'
+      - name: 오늘 이미 받았는지 확인
+        id: today
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          if [ "$SCHEDULE" = '10 23 * * *' ] || [ "$SCHEDULE" = '10 1 * * *' ]; then
+            if grep -q "\"upd\":\"$(TZ=Asia/Seoul date +%F)\"" index.html; then
+              echo "오늘 공고를 이미 받았습니다"
+              echo "done=true" >> "$GITHUB_OUTPUT"
+            fi
+          fi
       - name: 잡알리오에서 공고 받기
+        if: steps.today.outputs.done != 'true'
         run: python update.py
       - name: 바뀐 내용 저장
         run: |
