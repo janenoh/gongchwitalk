@@ -1,0 +1,63 @@
+name: 공취톡 업데이트와 공개
+on:
+  schedule:
+    - cron: '10 21 * * *'   # 매일 오전 6시 10분(한국 시간)
+  push:
+    branches: [main]        # 파일을 올리면 바로 공개
+  workflow_dispatch:        # Actions 화면의 Run workflow 버튼
+permissions:
+  contents: read
+concurrency:
+  group: gongchwitalk
+  cancel-in-progress: false
+jobs:
+  update:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: 잡알리오에서 공고 받기
+        run: python update.py
+      - name: 바뀐 내용 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git diff --cached --quiet || git commit -m "채용공고 업데이트"
+          git push
+  deploy:
+    needs: update
+    # 파일을 올렸을 때는 update를 건너뛰고 공개만 한다. update가 실패하면 공개하지 않아 이전 화면이 유지된다.
+    if: always() && (needs.update.result == 'success' || needs.update.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - id: pages
+        uses: actions/configure-pages@v6
+      - name: 공개할 파일 만들기
+        env:
+          BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: python3 build_site.py "$BASE_URL" _site
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v5
