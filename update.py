@@ -89,6 +89,23 @@ def notice(h):
         rank={'pdf':0,'hwpx':1,'hwp':1,'docx':1,'doc':1,'jpg':2,'jpeg':2,'png':2}.get(ext,3)
         a.append((rank,bool(re.search('별첨|붙임|별지|서식|영문|직무기술|FAQ',name)),'공고' not in name,len(a),no,ext))
     return list(min(a)[4:]) if a else None
+def official(h):
+    """기관이 적어 둔 공고 주소 [주소, 그 공고로 바로 가면 1, 근무분야, 채용인원]. 첫 화면이나 게시판 목록이면 0"""
+    f=[field(h,'근무분야')[:40],field(h,'채용인원')[:12]]
+    m=re.search(r'공고 URL\s*:\s*([^\s"\'<>\\`]+)',text(h)); u=m.group(1).rstrip(',;.') if m else ''
+    if u and not re.match('https?://',u,re.I): u='http://'+u if re.match(r'[\w-]+(\.[\w-]+)+',u) else ''
+    try: q=urllib.parse.urlsplit(u); ok=q.scheme.lower() in('http','https') and re.fullmatch(r'[\w-]+(\.[\w-]+)+(:\d+)?',q.netloc) and len(u)<700
+    except ValueError: ok=False
+    if not ok: return ['',0,*f]
+    return [u,direct(u),*f]
+def direct(u):
+    """그 공고로 바로 가는 주소면 1. 관리자용 주소나 열면 오류가 나는 곳은 0"""
+    q=urllib.parse.urlsplit(u)
+    if re.search(r'admin|komount\.or\.kr',q.netloc) or re.search(r'list\.\w+$',q.path,re.I): return 0
+    num=[k for k,v in urllib.parse.parse_qsl(q.query) if re.fullmatch(r'\w*\d{2,}',v) and not re.search('page|menu|^mi$|^mid$|^pg|size|unit|rows|cate|code|token|ptidx|bbsid|bid|searc|^gubun',k,re.I)]
+    path=re.sub(r'/page/\d+','',q.path)
+    deep=bool(num or re.search(r'/(?:[\w-]*\d{2,})/?$',path) and re.search('view|detail|jobs|notice|announce|recruit|post|article|board',path,re.I))
+    return int(deep)
 def ids(x):
     """경쟁률 순위에 나오는 공고번호"""
     if isinstance(x,dict): return {i for v in x.values() for i in ids(v)}
@@ -127,6 +144,11 @@ def main():
     F=D.get('files',{}); F.update({i:n for i,h in H.items() if h and (n:=notice(h))})
     use={x[0] for x in J+I}|{o[k] for o in D['orgs'] for k in ('i','si')}|ids(D['rank'])
     D['files']={i:F[i] for i in sorted(F) if i in use}
+    # 접수 중인 공고는 기관 홈페이지의 공고 주소도 모은다
+    W=D.get('web',{}); W.update({i:official(h) for i,h in H.items() if h}); today=TODAY.strftime('%y.%m.%d')
+    live={x[0] for x in J+I if x[6]>=today}; miss=sorted(live-W.keys())
+    with ThreadPoolExecutor(4) as ex: W.update({i:official(h) for i,h in zip(miss,ex.map(detail,miss)) if h})
+    D['web']={i:W[i] for i in sorted(W) if i in live}
     new=len([1 for x in J if x[0] not in oldj]); D['jobs']=J; D['interns']=I; D['upd']=TODAY.isoformat()
     s=json.dumps(D,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
     out=page[:m.start(1)]+s+page[m.end(1):]
