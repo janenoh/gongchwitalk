@@ -42,7 +42,7 @@ h1{margin:0 0 16px;display:flex;align-items:center;gap:.2em;font-size:clamp(58px
 .quick svg{width:24px;height:24px;flex:none;margin-top:1px;fill:none;stroke:var(--quant);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.quick button{display:flex;gap:13px;align-items:flex-start;background:#fff;border:1px solid #e9dfca}.quick button:hover{border-color:var(--quant)}.quick button:hover b{color:var(--quant)}
 @media(prefers-reduced-motion:reduce){.quick button{transition:none}.quick button:hover{transform:none}}
 .quick b{display:block;font-size:17px;line-height:1.4;color:var(--ink);margin-bottom:2px}
-.quick span{font-size:15px;color:var(--sub);line-height:1.45;display:block}
+.quick em{display:block;font-style:normal;color:var(--quant);font-weight:600}.quick span{font-size:15px;color:var(--sub);line-height:1.45;display:block}
 nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
 nav .w{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 nav button{border:0;background:none;padding:15px 14px 13px;font-weight:600;color:var(--sub);white-space:nowrap;border-bottom:3px solid transparent}
@@ -168,10 +168,10 @@ footer p{position:relative;margin:0 0 6px;padding-left:15px}footer p:before{cont
 <div class="hero"><div><h1><svg viewBox="0 0 88 88" aria-hidden="true"><path d="M14 6h60a12 12 0 0 1 12 12v40a12 12 0 0 1-12 12H40L22 86V70h-8A12 12 0 0 1 2 58V18A12 12 0 0 1 14 6z" fill="#2558d4"/><rect x="16" y="20" width="56" height="9" rx="4.5" fill="#fff"/><rect x="16" y="34" width="40" height="9" rx="4.5" fill="#ffd166"/><rect x="16" y="48" width="24" height="9" rx="4.5" fill="#ff8fbd"/></svg><span class="nm"><b>공취<i>톡</i></b> <span>공공기관 취업톡</span></span></h1>
 <p class="lead">이 공공기관, 서류에서 뭘 볼까?</p></div>
 <div class="quick">
-<button data-q="lang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg><span class="qt"><b>어학 점수가 아직 없어요</b>어학 요건·언급이 없는 기관</span></button>
-<button data-q="essay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3M12 20h8"/></svg><span class="qt"><b>자소서에 자신 있어요</b>서술형을 점수로 보는 기관</span></button>
-<button data-q="spec"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M9 13.500L7.500 21l4.500-2.500L16.500 21 15 13.500"/></svg><span class="qt"><b>어학·자격증을 준비했어요</b>정량 위주로 보는 기관</span></button>
-<button data-q="intern"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 13h18"/></svg><span class="qt"><b>경력이 없어 인턴부터요</b>체험형·채용형 인턴</span></button>
+<button data-q="lang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg><span class="qt"><b>어학 점수가 아직 없어요</b><em>어학 요건·언급 없는 기관 보기&nbsp;→</em></span></button>
+<button data-q="essay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3M12 20h8"/></svg><span class="qt"><b>자소서에 자신 있어요</b><em>자소서 점수 있는 기관 보기&nbsp;→</em></span></button>
+<button data-q="spec"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M9 13.500L7.500 21l4.500-2.500L16.500 21 15 13.500"/></svg><span class="qt"><b>어학·자격증을 준비했어요</b><em>정량 위주 기관 보기&nbsp;→</em></span></button>
+<button data-q="intern"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 13h18"/></svg><span class="qt"><b>경력이 없어 인턴부터요</b><em>접수 중인 인턴 공고 보기&nbsp;→</em></span></button>
 </div></div>
 <div class="ex" id="ex"></div></div></header>
 <nav><div class="w"><div class="tl" role="tablist" aria-label="메뉴">
