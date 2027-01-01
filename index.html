@@ -89,7 +89,7 @@ button.card:hover{border-color:var(--ink)}
 .row .d{text-align:right;font-size:15px;white-space:nowrap;color:var(--sub)}
 .row .d b{display:block;font-size:18px;color:var(--ink)}
 .row .d b.soon{color:var(--red)}
-.more{display:block;margin:16px auto 0;border:1px solid var(--ink);background:var(--card);border-radius:10px;padding:10px 26px;font-weight:600}
+.pg{position:static;background:none;border:0;grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin:20px 0 0}.pg button{min-width:42px;min-height:42px;padding:6px 11px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-weight:600;font-size:15px}.pg button:hover{border-color:var(--ink)}.pg [aria-current]{background:var(--ink);border-color:var(--ink);color:#fff}.pg span{color:var(--sub)}#org-c,#intern-c,#job-c{scroll-margin-top:80px}
 .empty{background:var(--card);border:1px dashed #b9c3d1;border-radius:12px;padding:32px 20px;text-align:center;color:var(--sub)}
 .note{background:var(--quant-t);border-radius:10px;padding:12px 16px;font-size:15px;margin:0 0 16px}
 .ranks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
@@ -154,13 +154,13 @@ th{color:var(--sub);font-weight:600}
 .fo{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px}.fo .lk{color:var(--quant);font-weight:600}.fo span{font-size:15px}
 .go{display:block;text-align:center;background:var(--quant);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:12px}
 footer{border-top:1px solid var(--line);background:var(--card);color:var(--sub);font-size:14px;padding:24px 0 40px}
-footer p{margin:0 0 6px;max-width:70ch}
+footer p{margin:0 0 6px}
 [hidden]{display:none!important}
 @media(max-width:860px){.hero{grid-template-columns:1fr;gap:20px}.ex{grid-template-columns:1fr}.quick{grid-template-columns:repeat(2,1fr)}.ranks,.step{grid-template-columns:1fr}}
-@media(max-width:640px){.ranks.two{grid-template-columns:1fr}.bl{grid-template-columns:1fr}.cmp.nar table{min-width:560px}.jobs>div{grid-template-columns:1fr}.gg{grid-template-columns:1fr}.w{padding:0 16px}header .w{padding-top:26px}.grid{grid-template-columns:1fr}.quick button{padding:13px 12px;min-height:0;gap:9px}.quick svg{display:none}.quick button{padding:14px}.quick b{font-size:16px}nav button,nav a{padding:14px 10px 12px}.fr>.l{width:100%}.filters{padding:14px}.dl{padding:18px}.row{padding:13px 14px}.row a{font-size:16px}}
+@media(max-width:640px){.ranks.two{grid-template-columns:1fr}.bl{grid-template-columns:1fr}.cmp.nar table{min-width:560px}.jobs>div{grid-template-columns:1fr}.gg{grid-template-columns:1fr}.w{padding:0 16px}header .w{padding-top:26px}.grid{grid-template-columns:1fr}.quick button{padding:13px 12px;min-height:0;gap:9px}.quick svg{display:none}.quick button{padding:14px}.quick b{font-size:16px}nav button,nav a{padding:14px 10px 12px}.pg{gap:5px}.pg button{min-width:40px;padding:6px 9px}.fr>.l{width:100%}.filters{padding:14px}.dl{padding:18px}.row{padding:13px 14px}.row a{font-size:16px}}
 .yr{display:block;margin-top:2px;font-size:12.5px;font-weight:500;color:var(--sub);white-space:nowrap}
 .rk .mid{margin:8px 0 0;padding:8px 12px;border-radius:10px;background:#eef3fc;color:var(--ink);font-size:15px}.rk .mid span{color:var(--sub);font-size:13.5px}
-.find{background:var(--card);border-top:1px solid var(--line);padding:32px 0 30px}.find h2{font-size:22px;margin:0 0 16px;letter-spacing:-.02em}.find h3{font-size:17px;margin:26px 0 10px}.fl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:10px}.fl a{display:grid;gap:3px;height:100%;padding:13px 16px;border-radius:12px;background:var(--bg);color:var(--ink);text-decoration:none}.fl a:hover b,.fo a:hover{text-decoration:underline}.fl span{color:var(--sub);font-size:14px}.fd{margin-top:22px}.fd summary{cursor:pointer;padding:6px 0}.fd summary h3{display:inline;margin:0}.fd summary:hover h3{text-decoration:underline}.fo{margin:8px 0 0;display:flex;flex-wrap:wrap;gap:2px 16px}.fo a{color:var(--sub);font-size:15px;padding:5px 0;text-decoration:none}
+.find{background:var(--card);border-top:1px solid var(--line);padding:32px 0 30px}.find h2{font-size:22px;margin:0 0 16px;letter-spacing:-.02em}.find h3{font-size:17px;margin:26px 0 10px}.fl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:10px}.fl a{display:grid;align-content:start;gap:3px;height:100%;padding:13px 16px;border-radius:12px;background:var(--bg);color:var(--ink);text-decoration:none}.fl a:hover b,.fo a:hover{text-decoration:underline}.fl span{color:var(--sub);font-size:14px}.fd{margin-top:22px}.fd summary{cursor:pointer;padding:6px 0}.fd summary h3{display:inline;margin:0}.fd summary:hover h3{text-decoration:underline}.fo{margin:8px 0 0;display:flex;flex-wrap:wrap;gap:2px 16px}.fo a{color:var(--sub);font-size:15px;padding:5px 0;text-decoration:none}
 </style>
 </head>
 <body>
@@ -293,7 +293,7 @@ const key=n=>n.replace(/\(주\)|주식회사/g,'').trim();
 const nm=n=>{const k=key(n);return k=='중소기업은행'?'IBK기업은행(중소기업은행)':AL[k]?`${k}(${AL[k]})`:n};
 const norm=s=>s.toLowerCase().replace(/\s/g,'');
 const tag=m=>`<span class="tag ${m}">${M[m]}</span>`;
-const S={org:{v:'',c:'',m:'',g:'',f:'',q:'',s:'pop'},intern:{k:'',v:'',m:'',l:'',q:'',n:30},job:{s:'fit',t:'',c:'',m:'',d:'x',l:'',q:'',n:30},rank:{k:'reg',y:'2026'}};
+const S={org:{v:'',c:'',m:'',g:'',f:'',q:'',s:'pop',p:1},intern:{k:'',v:'',m:'',l:'',q:'',p:1},job:{s:'fit',t:'',c:'',m:'',d:'x',l:'',q:'',p:1},rank:{k:'reg',y:'2026'}};
 const chips=(tab,key,label,opts)=>`<div class="fr" role="group" aria-label="${label}"><span class="l">${label}</span>${opts.map(([v,t])=>`<button class="chip" data-tab="${tab}" data-key="${key}" data-v="${v}">${t}</button>`).join('')}</div>`;
 const sel=(tab,key,label,opts)=>`<select class="in" aria-label="${label}" data-tab="${tab}" data-key="${key}">${opts.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join('')}</select>`;
 const search=(tab,ph)=>`<input class="in" type="search" placeholder="${ph}" aria-label="${ph}" data-tab="${tab}" data-key="q">`;
@@ -335,7 +335,7 @@ function org(){const s=S.org;let a=D.orgs.filter(o=>(!s.m||(s.m=='essay'?['qual'
 const r=o=>o.top?o.top[3]:null;const by={name:(x,y)=>x.n.localeCompare(y.n,'ko'),pop:(x,y)=>(y.top?.[1]??-1)-(x.top?.[1]??-1),low:(x,y)=>(r(x)??1e9)-(r(y)??1e9),high:(x,y)=>(r(y)??-1)-(r(x)??-1)};a.sort(by[s.s]);
 $('#org-c').textContent=`${a.length}곳`+(s.m=='essay'?' (정성 + 종합)':'');
 $('#org-l').classList.toggle('grid',!s.v);$('#p-org .legend').hidden=!!s.v;
-$('#org-l').innerHTML=s.v&&a.length?`<div class="tw cmp" tabindex="0" aria-label="기관 비교표"><table><thead><tr>${['기관','서류 방식','서류에서 보는 것','어학','자격증','선발 배수','경쟁률'].map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${a.map(o=>`<tr><th scope="row"><button data-org="${esc(o.n)}">${esc(nm(o.n))}</button><small class="yr">${yr(o)}</small></th><td>${tag(o.m)}</td><td>${esc(o.sm)}</td><td>${esc(o.ld)}</td><td>${esc(o.cd)}</td><td>${esc(o.ba)}</td><td>${o.top?num(o.top[3])+' : 1':'–'}</td></tr>`).join('')}</tbody></table></div>`:a.map(o=>`<button class="card" data-org="${esc(o.n)}"><span class="hd"><strong>${esc(nm(o.n))}<small class="yr">${yr(o)}</small></strong>${tag(o.m)}</span>${meter(o)}<span class="sum">${esc(o.sm)}</span><dl class="meta"><dt>어학</dt><dd>${esc(o.ld)}</dd><dt>자격증</dt><dd>${esc(o.cd)}</dd>${o.top?`<dt>경쟁률</dt><dd>${num(o.top[3])} 대 1 <span style="color:var(--sub)">(${esc(o.top[0])}, ${num(o.top[1])}명 응시)</span></dd>`:''}</dl></button>`).join('')||empty('org')}
+$('#org-l').innerHTML=s.v&&a.length?`<div class="tw cmp" tabindex="0" aria-label="기관 비교표"><table><thead><tr>${['기관','서류 방식','서류에서 보는 것','어학','자격증','선발 배수','경쟁률'].map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${a.map(o=>`<tr><th scope="row"><button data-org="${esc(o.n)}">${esc(nm(o.n))}</button><small class="yr">${yr(o)}</small></th><td>${tag(o.m)}</td><td>${esc(o.sm)}</td><td>${esc(o.ld)}</td><td>${esc(o.cd)}</td><td>${esc(o.ba)}</td><td>${o.top?num(o.top[3])+' : 1':'–'}</td></tr>`).join('')}</tbody></table></div>`:cut('org',a).map(o=>`<button class="card" data-org="${esc(o.n)}"><span class="hd"><strong>${esc(nm(o.n))}<small class="yr">${yr(o)}</small></strong>${tag(o.m)}</span>${meter(o)}<span class="sum">${esc(o.sm)}</span><dl class="meta"><dt>어학</dt><dd>${esc(o.ld)}</dd><dt>자격증</dt><dd>${esc(o.cd)}</dd>${o.top?`<dt>경쟁률</dt><dd>${num(o.top[3])} 대 1 <span style="color:var(--sub)">(${esc(o.top[0])}, ${num(o.top[1])}명 응시)</span></dd>`:''}</dl></button>`).join('')+pager('org',a.length)||empty('org')}
 const empty=t=>`<div class="empty">조건에 맞는 결과가 없어요. 조건을 하나 줄여 보세요.<br><button class="reset" data-reset="${t}">조건 모두 지우기</button></div>`;
 const orgSet=new Map(D.orgs.map(o=>[o.n,o]));const findOrg=n=>orgSet.get(n)||orgSet.get(n.replace(/\(주\)|주식회사/g,'').trim());
 function due(e){const d=dday(e);return d<0?`<b>마감</b>`:`<b class="${d<=3?'soon':''}">${d==0?'오늘 마감':'D-'+d}</b>`}
@@ -344,7 +344,11 @@ const org0=(x,amb)=>`${amb?tag('unk'):''}<a class="src" href="${url(x[0])}" targ
 /* 지원 대상이 정해진 공고. 기관 이름에 든 장애인·보훈은 빼고 제목을 본다 */
 const lim=x=>/장애인|\(장애\)|보훈|제한경쟁|취업지원대상/.test(x[1].replace(/\s/g,'').replace(/한국장애인(고용공단|개발원)|(장애아동[·ㆍ]?)?발달장애인지원센터|보훈(병원|요양원|교육연구원|공단|복지의료공단|원)/g,''));
 const limT=x=>lim(x)?'<span class="tag lim">제한경쟁</span>':'';
-function listing(tab,a,row){const s=S[tab];$(`#${tab}-c`).textContent=`${num(a.length)}건, ${updated()} 업데이트`;$(`#${tab}-l`).innerHTML=a.length?a.slice(0,s.n).map(row).join('')+(a.length>s.n?`<button class="more" data-more="${tab}">더 보기 (${num(a.length-s.n)}건 남음)</button>`:''):empty(tab)}
+/* 쪽 번호: 기관은 12곳, 공고는 15건씩 */
+const PER={org:12,intern:15,job:15};
+const cut=(t,a)=>a.slice((S[t].p-1)*PER[t],S[t].p*PER[t]);
+function pager(t,n){const N=Math.ceil(n/PER[t]),p=S[t].p;if(N<2)return'';const k=innerWidth>640?2:1,a=Math.max(1,Math.min(p-k,N-2*k)),z=Math.min(N,Math.max(p+k,1+2*k)),b=(i,x,l,c='')=>`<button data-pt="${t}" data-page="${i}"${l?` aria-label="${l}"`:''}${c}>${x}</button>`,g='<span aria-hidden="true">…</span>';let h=p>1?b(p-1,'이전','이전 쪽'):'';if(a>1)h+=b(1,1,'1쪽')+(a>2?g:'');for(let i=a;i<=z;i++)h+=b(i,num(i),num(i)+'쪽',i==p?' aria-current="page"':'');if(z<N)h+=(z<N-1?g:'')+b(N,num(N),num(N)+'쪽');if(p<N)h+=b(p+1,'다음','다음 쪽');return`<nav class="pg" aria-label="쪽 번호">${h}</nav>`}
+function listing(tab,a,row){const s=S[tab];$(`#${tab}-c`).textContent=`${num(a.length)}건, ${updated()} 업데이트`;$(`#${tab}-l`).innerHTML=a.length?cut(tab,a).map(row).join('')+pager(tab,a.length):empty(tab)}
 function intern(){const s=S.intern;let a=D.interns.filter(x=>{const on=dday(x[6])>=0;return(!s.k||x[4].includes(s.k))&&(!s.v||(s.v=='on')==on)&&(!s.m||x[7]==s.m)&&(!s.l||x[3].includes(s.l))&&(!s.q||norm(x[1]+nm(x[2])).includes(norm(s.q)))});
 a.sort((x,y)=>{const p=dday(x[6]),q=dday(y[6]);return(p<0)-(q<0)||(p<0?q-p:p-q)});
 listing('intern',a,x=>`<article class="row"><div><a href="${doc(x[0])}" title="${docT(x[0])}" target="_blank" rel="noopener">${esc(x[1])}</a><div class="m"><span>${esc(nm(x[2]))}</span><span>${esc(x[3])}</span><span class="tag">${[...x[4]].map(k=>k=='e'?'체험형':'채용형').join('·')}</span>${limT(x)}${x[7]!='unk'?tag(x[7]):''}${org0(x,x[7]=='unk')}${x[9]?`<span>${num(x[8])}명 응시, ${num(x[9])}명 선발 (${num(Math.round(x[8]/x[9]*10)/10)} 대 1)</span>`:''}</div></div><div class="d">${due(x[6])}${esc('20'+x[6])}</div></article>`)}
@@ -407,7 +411,7 @@ const li=()=>{const q=norm($('#xq').value),r=Object.entries(XF).map(([f,s])=>[f,
 const R={org,intern,job,cert,blind,rank,expo};
 const draw=t=>{R[t]();press()};
 function show(t,push=true){for(const k in R){$('#p-'+k).hidden=k!=t;const b=$('#t-'+k);b.setAttribute('aria-selected',k==t);b.tabIndex=k==t?0:-1}draw(t);const w=$('nav .w'),b=$('#t-'+t);w.scrollLeft=b.offsetLeft-(w.clientWidth-b.offsetWidth)/2;if(push)$('#t-'+t).scrollIntoView({block:'nearest',inline:'nearest'});if(push)history.replaceState(null,'','#'+t)}
-function reset(t){Object.assign(S[t],t=='org'?{m:'',g:'',c:'',f:'',q:''}:{k:'',v:'',t:'',c:'',m:'',d:'x',l:'',q:'',n:30})}
+function reset(t){Object.assign(S[t],t=='org'?{m:'',g:'',c:'',f:'',q:'',p:1}:{k:'',v:'',t:'',c:'',m:'',d:'x',l:'',q:'',p:1})}
 const IMG=new Set(['인천국제공항공사','한국공항공사','한국자산관리공사','한국관광공사','대한무역투자진흥공사','한전KDN','한국석유공사','중소기업은행','서민금융진흥원']);
 function card(o){return`<div class="dl"><div class="hd"><div><h2 id="dt">${esc(nm(o.n))}</h2><small class="yr">${yr(o)}</small><div>${tag(o.m)} ${MD[o.m]}</div></div><button class="x" data-close>닫기</button></div>
 <div><h3>서류에서 보는 것</h3>${meter(o)}${o.sc.length?`<ul class="sc">${o.sc.map(x=>`<li><span><i class="dot k-${kind(x)}"></i>${esc(x[0])}</span><b>${x[1]}${o.sm.includes('%')?'%':'점'}</b></li>`).join('')}</ul>`:`<div class="sum">${esc(o.sm)}</div>`}</div>
@@ -422,13 +426,13 @@ if(!w)detail(n)}
 function soloOrg(){const m=location.hash.match(/^#org=(.+)$/);if(!m)return false;let o;try{o=orgSet.get(decodeURIComponent(m[1]))}catch(e){}if(!o)return false;document.body.className='solo';document.title=nm(o.n)+' 서류전형';const e=document.createElement('main');e.id='solo';e.innerHTML=card(o);document.body.prepend(e);return true}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(e.target.id=='dlg')return $('#dlg').close();if(!b)return;const d=b.dataset;
 if(b.getAttribute('role')=='tab')show(b.id.slice(2));
-else if(d.key){S[d.tab][d.key]=d.v;if('n'in S[d.tab])S[d.tab].n=30;draw(d.tab);if(d.tab=='rank')$(`#p-rank [data-key="${d.key}"][data-v="${d.v}"]`).focus()}
+else if(d.key){S[d.tab][d.key]=d.v;if('p'in S[d.tab])S[d.tab].p=1;draw(d.tab);if(d.tab=='rank')$(`#p-rank [data-key="${d.key}"][data-v="${d.v}"]`).focus()}
 else if(d.cert){reset('org');S.org.c=d.cert;show('org');$('#p-org .filters').scrollIntoView();scrollBy(0,-70)}
 else if(d.org)openOrg(d.org);else if('close'in d){if(document.body.className=='solo'){if(window.opener)window.close();setTimeout(()=>{location.hash='org';location.reload()},200)}else $('#dlg').close()}
-else if(d.more){S[d.more].n+=30;draw(d.more)}
+else if(d.page){const t=d.pt;S[t].p=+d.page;draw(t);$(`#${t}-c`).scrollIntoView({block:'start'});$(`#${t}-l [aria-current]`)?.focus({preventScroll:true})}
 else if(d.reset){reset(d.reset);draw(d.reset)}
 else if(d.q){if(d.q=='intern'){reset('intern');S.intern.v='on';show('intern')}else{reset('org');if(d.q=='lang')S.org.g='free';if(d.q=='essay')S.org.m='essay';if(d.q=='spec')S.org.m='quant';show('org')}$('nav').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}});
-document.addEventListener('input',e=>{const d=e.target.dataset;if(d.key){S[d.tab][d.key]=e.target.value;if('n'in S[d.tab])S[d.tab].n=30;R[d.tab]()}});
+document.addEventListener('input',e=>{const d=e.target.dataset;if(d.key){S[d.tab][d.key]=e.target.value;if('p'in S[d.tab])S[d.tab].p=1;R[d.tab]()}});
 $('[role=tablist]').addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(!k)return;const t=$$('[role=tab]'),n=t[(t.indexOf(document.activeElement)+k+t.length)%t.length];show(n.id.slice(2));n.focus()});
 $('#upd').textContent=updated(),$('#asof').textContent=updated(D.asof);
 addEventListener('hashchange',()=>{if(location.hash.startsWith('#org=')||document.body.className=='solo')location.reload();else{const t=location.hash.slice(1);if(R[t]){show(t);$('nav').scrollIntoView()}}});
