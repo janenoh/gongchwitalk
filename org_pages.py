@@ -67,7 +67,7 @@ def build(s,base,today=None):
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:site_name" content="공공기관 취업톡">
+<meta property="og:site_name" content="공기업·공공기관 취업톡">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{u}">
