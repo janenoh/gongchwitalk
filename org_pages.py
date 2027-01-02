@@ -30,21 +30,20 @@ def build(s,base,today=None):
     IMG=set(re.findall(r"'([^']+)'",re.search(r'const IMG=new Set\(\[(.*?)\]\)',s)[1]))
     style=s[s.index('<style>')+7:s.index('</style>')]
     font=re.search(r'<link rel="stylesheet"[^>]+>',s)[0]
-    files,web=D.get('files',{}),D.get('web',{})
+    web=D.get('web',{})
     def nm(n):
         k=n.replace('(주)','').replace('주식회사','').strip()
         return 'IBK기업은행(중소기업은행)' if k=='중소기업은행' else f'{k}({AL[k]})' if k in AL else n
-    doc=lambda i:'https://www.alio.go.kr/download/download.json?fileNo='+quote(str(files[i][0])) if i in files else ALIO+quote(i)
+    # 공고문 파일(alio.go.kr)은 열리지 않는 때가 있어 연결하지 않는다
+    doc=lambda i:ALIO+quote(i)
     go=lambda i:web[i][0] if web.get(i) and web[i][1] else doc(i)
     end=lambda x:datetime.date(2000+int(x[6][:2]),int(x[6][3:5]),int(x[6][6:8]))
     def page(o):
         u,al=o.get('u'),e(ALIO+quote(o['i']))
-        detail=f'<a class="go talk" href="{al}" target="_blank" rel="noopener">공고 상세 보기</a>'
-        if u:
-            name='공고 상세 보기' if u[1] else '기관 홈페이지 열기'
-            note=['이 공고의 기관 원문 주소를 찾지 못했습니다. 원문 확인 필요.','기관이 올린 공고로 연결됩니다.','인크루트에 올라온 공고로 연결됩니다.'][u[1]]
-            detail=(f'<a class="go talk" href="{e(u[0])}" target="_blank" rel="noopener">{name}</a>'
-                f'<small style="color:var(--sub)">{note} 안 보이면 <a href="{al}" target="_blank" rel="noopener">여기서 공고 보기</a></small>')
+        src=u[0] if u and u[1] else ALIO+quote(o['i'])
+        detail=f'<a class="go" href="{e(src)}" target="_blank" rel="noopener">공고 상세 보기</a>'
+        if u and not u[1]: detail+=f'<a class="go talk" href="{e(u[0])}" target="_blank" rel="noopener">기관 홈페이지 열기</a>'
+        detail+='<small style="color:var(--sub)">'+((('기관이 올린 공고로' if u[1]==1 else '인크루트에 올라온 공고로')+f' 연결됩니다. 안 보이면 <a href="{al}" target="_blank" rel="noopener">여기서 공고 보기</a>') if u and u[1] else '기관의 원문 주소를 찾지 못해 잡알리오에 올라온 공고로 연결됩니다.')+'</small>'
         n,name=o['n'],nm(o['n']); ym=f"{o['reg'][:4]}년 {int(o['reg'][5:7])}월"
         title=f'{name} 채용 서류전형, 토익·자격증, 경쟁률 - 공취톡'
         top=f" 경쟁률은 {o['top'][0]} {num(o['top'][3])} 대 1입니다." if o.get('top') else ''
@@ -90,7 +89,7 @@ def build(s,base,today=None):
 <div><h2>서류에서 보는 것</h2>{meter}{f'<ul class="sc">{sc}</ul>' if sc else f'<div class="sum">{e(o["sm"])}</div>'}</div>
 <dl class="meta">{''.join(f'<dt>{a}</dt><dd>{b}</dd>' for a,b in rows)}</dl>
 {f'<div><h2>최근 경쟁률</h2><div class="tw"><table><thead><tr><th>모집 분야</th><th>응시</th><th>선발</th><th>경쟁률</th></tr></thead><tbody>{tr}</tbody></table></div><small style="color:var(--sub)">{e(o["st"])} 기준. 주요 분야 최대 10개</small></div>' if tr else '<div>아직 최종 결과가 공개되지 않았습니다.</div>'}
-<a class="go" href="{e(doc(o['i']))}" target="_blank" rel="noopener">공고문 열기</a>{detail}<a class="go talk" href="https://www.interviewtalk.kr/" target="_blank" rel="noopener">면접톡에서 면접 연습하기</a>
+{detail}<a class="go talk" href="https://www.interviewtalk.kr/" target="_blank" rel="noopener">면접톡에서 면접 연습하기</a>
 <small style="color:var(--sub)">{e(o['ti'])} ({e(o['reg'])} 등록)</small><p class="note">{warn}</p></div>
 {f'<h2>접수 중인 공고 {len(jobs)}건</h2><div class="list">{"".join(jobs[:5])}</div>{more}' if jobs else ''}
 {f'<h2>{e(o["f"])} 분야 다른 기관</h2><p class="fo">{other}</p>' if other else ''}
