@@ -1,4 +1,4 @@
-name: 공취톡 업데이트와 공개
+name: 공공기관 한눈에 업데이트와 공개
 on:
   schedule:
     - cron: '10 21 * * *'   # 매일 오전 6시 10분(한국 시간)
@@ -15,7 +15,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: gongchwitalk
+  group: gonggong-hannune
   cancel-in-progress: false
 jobs:
   update:

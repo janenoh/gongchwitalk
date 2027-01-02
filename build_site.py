@@ -17,7 +17,7 @@ ICON=f'''
 <link rel="icon" type="image/svg+xml" href="{u}icon/favicon.svg">
 <link rel="apple-touch-icon" href="{u}icon/apple-touch-icon.png">
 <link rel="manifest" href="{u}manifest.webmanifest">
-<meta name="apple-mobile-web-app-title" content="공취톡">'''
+<meta name="apple-mobile-web-app-title" content="공공기관 한눈에">'''
 s=s.replace('</title>',f'</title>\n<link rel="canonical" href="{u}">\n<meta property="og:url" content="{u}">'+ICON,1)
 os.makedirs(out,exist_ok=True)
 def w(n,t):
@@ -27,7 +27,7 @@ s,pages=org_pages.build(s,base)
 for n,t in pages.items(): w(n+'index.html',t.replace('</title>','</title>'+ICON,1))
 w('index.html',s)
 shutil.copytree(os.path.join(os.path.dirname(os.path.abspath(__file__)),'icon'),os.path.join(out,'icon'),dirs_exist_ok=True)
-w('manifest.webmanifest',json.dumps({'name':'공기업·공공기관 취업톡','short_name':'공취톡','lang':'ko','id':base,'start_url':base,'scope':base,'display':'browser','background_color':'#f8f1e3','theme_color':'#f8f1e3','icons':[{'src':f'{base}icon/icon-{n}.png','sizes':f'{n}x{n}','type':'image/png','purpose':q} for n in (192,512) for q in ('any','maskable')]},ensure_ascii=False))
+w('manifest.webmanifest',json.dumps({'name':'공공기관 한눈에','short_name':'공공기관 한눈에','lang':'ko','id':base,'start_url':base,'scope':base,'display':'browser','background_color':'#f8f1e3','theme_color':'#f8f1e3','icons':[{'src':f'{base}icon/icon-{n}.png','sizes':f'{n}x{n}','type':'image/png','purpose':q} for n in (192,512) for q in ('any','maskable')]},ensure_ascii=False))
 urls=''.join(f'<url><loc>{x}</loc><lastmod>{day[1]}</lastmod></url>\n' for x in [u]+[u+org_pages.quote(n) for n in pages])
 w('sitemap.xml',f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
 w('robots.txt',f'User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n')

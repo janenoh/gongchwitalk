@@ -7,7 +7,7 @@ import json,os,re,sys,urllib.request
 import check
 sys.stdout.reconfigure(encoding='utf-8')
 LINK='https://job.alio.go.kr/recruitview.do?idx='
-SITE='https://janenoh.github.io/gongchwitalk/'
+SITE='https://janenoh.github.io/gonggong-hannune/'
 
 def clean(t):  # 공고 제목이 글 모양을 바꾸거나 다른 사람을 부르지 못하게 한다
     return re.sub(r'\s+',' ',re.sub(r'[@#<>`*_\[\]()|\\!]',' ',str(t or ''))).strip()[:120]
@@ -19,12 +19,12 @@ def message(new,owner):
     names=list(dict.fromkeys(clean(n[1]) for n in new))
     title='새 공채: '+', '.join(names[:3])+(f' 외 {len(names)-3}곳' if len(names)>3 else '')
     rows=[f'- **{clean(n)}** {clean(t)}\n  - {clean(c)}, {clean(end)} 마감\n  - 공고: {LINK}{i}' for end,n,t,c,r,i in new]
-    body=f'@{owner} 공취톡 주요 기관에 새 공채가 나왔습니다.\n\n'+'\n'.join(rows)+f'\n\n아직 공취톡의 서류 전형 내용에는 반영되지 않았습니다. Claude 앱을 열어 "새 공채 확인해 줘"라고 하시면 공고문을 읽고 반영합니다. 애매한 내용은 그때 여쭤봅니다.\n\n{SITE}'
+    body=f'@{owner} ‘공공기관 한눈에’ 주요 기관에 새 공채가 나왔습니다.\n\n'+'\n'.join(rows)+f'\n\n아직 사이트의 서류 전형 내용에는 반영되지 않았습니다. Claude 앱을 열어 "새 공채 확인해 줘"라고 하시면 공고문을 읽고 반영합니다. 애매한 내용은 그때 여쭤봅니다.\n\n{SITE}'
     return title,body
 
 def api(path,data=None):
     q=urllib.request.Request(f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/{path}",data=json.dumps(data).encode() if data else None,
-        headers={'Authorization':'Bearer '+os.environ['GITHUB_TOKEN'],'Accept':'application/vnd.github+json','User-Agent':'gongchwitalk'})
+        headers={'Authorization':'Bearer '+os.environ['GITHUB_TOKEN'],'Accept':'application/vnd.github+json','User-Agent':'gonggong-hannune'})
     with urllib.request.urlopen(q,timeout=30) as r: return json.load(r)
 
 def main():
@@ -34,7 +34,7 @@ def main():
         print('\n'.join(message(new,'사용자')) if new else '새 공채 없음'); return
     owner=os.environ['GITHUB_REPOSITORY_OWNER']
     if os.environ.get('TEST_MAIL')=='true':
-        x=api('issues',{'title':'메일 알림 시험','body':f'@{owner} 공취톡 메일 알림이 잘 가는지 확인하는 글입니다. 실제 공채가 아니니 닫으셔도 됩니다.\n\n{SITE}'})
+        x=api('issues',{'title':'메일 알림 시험','body':f'@{owner} ‘공공기관 한눈에’ 메일 알림이 잘 가는지 확인하는 글입니다. 실제 공채가 아니니 닫으셔도 됩니다.\n\n{SITE}'})
         print('시험 글을 썼습니다:',x['html_url']); return
     _,new=check.find()
     seen,p=set(),1

@@ -45,7 +45,7 @@ def build(s,base,today=None):
         if u and not u[1]: detail+=f'<a class="go talk" href="{e(u[0])}" target="_blank" rel="noopener">기관 홈페이지 열기</a>'
         detail+='<small style="color:var(--sub)">'+((('기관이 올린 공고로' if u[1]==1 else '인크루트에 올라온 공고로')+f' 연결됩니다. 안 보이면 <a href="{al}" target="_blank" rel="noopener">여기서 공고 보기</a>') if u and u[1] else '기관의 원문 주소를 찾지 못해 잡알리오에 올라온 공고로 연결됩니다.')+'</small>'
         n,name=o['n'],nm(o['n']); ym=f"{o['reg'][:4]}년 {int(o['reg'][5:7])}월"
-        title=f'{name} 채용 서류전형, 토익·자격증, 경쟁률 - 공취톡'
+        title=f'{name} 채용 서류전형, 토익·자격증, 경쟁률 - 공공기관 한눈에'
         top=f" 경쟁률은 {o['top'][0]} {num(o['top'][3])} 대 1입니다." if o.get('top') else ''
         lead=f'{name} 신입 공채의 서류전형 방식과 어학·자격증 기준, 필기, 최근 경쟁률을 {ym} 공고 기준으로 정리했습니다.'
         desc=f"{name} 채용 준비: 서류전형은 {M[o['m']]}({o['sm']}), 어학은 {o['ld']}.{top} {ym} 공고 기준."
@@ -73,7 +73,7 @@ def build(s,base,today=None):
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:site_name" content="공기업·공공기관 취업톡">
+<meta property="og:site_name" content="공공기관 한눈에">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{u}">
@@ -81,7 +81,7 @@ def build(s,base,today=None):
 <style>{style}{CSS}</style>
 </head>
 <body>
-<div class="ob"><div class="w"><a class="hm" href="../../">공취<i>톡</i></a><a class="al" href="../../#org">전체 기관 보기</a></div></div>
+<div class="ob"><div class="w"><a class="hm" href="../../">공공기관 <i>한눈에</i></a><a class="al" href="../../#org">전체 기관 보기</a></div></div>
 <main class="op">
 <h1>{e(name)} 채용 서류전형과 경쟁률</h1>
 <p class="ld">{e(lead)}</p>
@@ -94,7 +94,7 @@ def build(s,base,today=None):
 {f'<h2>접수 중인 공고 {len(jobs)}건</h2><div class="list">{"".join(jobs[:5])}</div>{more}' if jobs else ''}
 {f'<h2>{e(o["f"])} 분야 다른 기관</h2><p class="fo">{other}</p>' if other else ''}
 </main>
-<footer><div class="w"><p>{e(n)}의 공식 사이트가 아닌 취업 상담용 참고 자료입니다. 자료: 잡알리오와 기관 채용공고문.</p><p>공취톡은 전문 직업상담사가 취업준비생들을 위해 만든 사이트입니다.</p></div></footer>
+<footer><div class="w"><p>{e(n)}의 공식 사이트가 아닌 취업 상담용 참고 자료입니다. 자료: 잡알리오와 기관 채용공고문.</p><p>‘공공기관 한눈에’는 전문 직업상담사가 취업준비생들을 위해 만든 사이트입니다.</p></div></footer>
 <script>if(/iPhone|iPod|Android|BlackBerry|Symbian|Windows CE/i.test(navigator.userAgent))document.querySelectorAll('a[href^="{ALIO}"]').forEach(a=>a.href=a.href.replace('/recruitview.do','/mobile2021/recruit/recruitView.do'))</script>
 </body>
 </html>
